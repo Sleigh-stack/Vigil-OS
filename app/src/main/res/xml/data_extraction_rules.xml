@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ data extraction rules, kept in sync with backup_rules.xml:
+     security history stays on this device — never in cloud backups or device
+     transfers. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="vigil-secure.db" />
+        <exclude domain="database" path="vigil-secure.db-wal" />
+        <exclude domain="database" path="vigil-secure.db-shm" />
+        <exclude domain="sharedpref" path="vigil_db_key_store.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="vigil-secure.db" />
+        <exclude domain="database" path="vigil-secure.db-wal" />
+        <exclude domain="database" path="vigil-secure.db-shm" />
+        <exclude domain="sharedpref" path="vigil_db_key_store.xml" />
+    </device-transfer>
+</data-extraction-rules>

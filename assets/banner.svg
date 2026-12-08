@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Vigil OS — an AI security layer for Android">
+  <defs>
+    <linearGradient id="vg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05090b"/>
+      <stop offset="0.55" stop-color="#07120f"/>
+      <stop offset="1" stop-color="#050a0c"/>
+    </linearGradient>
+    <linearGradient id="vg-shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#0f766e" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="vg-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vg-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#10b981" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#vg-bg)"/>
+  <g opacity="0.16" stroke="#12433a" stroke-width="1">
+    <path d="M0 60h1200M0 120h1200M0 180h1200M0 240h1200"/>
+    <path d="M100 0v300M250 0v300M400 0v300M550 0v300M700 0v300M850 0v300M1000 0v300M1150 0v300"/>
+  </g>
+
+  <circle cx="972" cy="146" r="180" fill="url(#vg-glow)"/>
+
+  <g transform="translate(972 150)">
+    <path d="M0-92 L74-58 V16 C74 62 42 92 0 110 C-42 92 -74 62 -74 16 V-58 Z"
+          fill="none" stroke="url(#vg-shield)" stroke-width="2.5"/>
+    <path d="M0-70 L54-42 V14 C54 50 30 74 0 88 C-30 74 -54 50 -54 14 V-42 Z"
+          fill="none" stroke="#10b981" stroke-width="1" opacity="0.35"/>
+    <path d="M-22 8 L-6 26 L26 -14" fill="none" stroke="#6ee7b7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="64" y="84" fill="#34d399" font-size="12" letter-spacing="7" font-weight="600">ANDROID · ON-DEVICE · DETERMINISTIC VERDICTS</text>
+    <text x="60" y="164" fill="#eaf5f1" font-size="62" font-weight="700" letter-spacing="2">VIGIL <tspan fill="#34d399" font-weight="300">OS</tspan></text>
+    <text x="66" y="204" fill="#8ba39c" font-size="18" font-weight="300">A security layer that explains every verdict — and never lets a model make one.</text>
+    <rect x="64" y="226" width="300" height="2" fill="url(#vg-rule)"/>
+    <text x="64" y="258" fill="#5d726d" font-size="12" letter-spacing="3">KOTLIN · JETPACK COMPOSE · ONNX · KOTLIN MULTIPLATFORM MODULES</text>
+  </g>
+</svg>

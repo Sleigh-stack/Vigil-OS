@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vigil OS</string>
+    <string name="dashboard_title">Security posture</string>
+    <string name="timeline_title">Event timeline</string>
+    <string name="protection_title">Protection areas</string>
+    <string name="lab_title">Analysis lab</string>
+    <string name="settings_title">Settings &amp; privacy</string>
+</resources>

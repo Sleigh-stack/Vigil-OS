@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Internet access is used exclusively by the optional cloud escalation
+         tier, which is off by default. With escalation disabled Vigil performs
+         no network activity at all. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Runtime-posted security warnings (API 33+ requires asking the user).
+         Vigil never claims to block messages; this only lets it raise the
+         high-risk warnings described in docs/cloud-ai-data-flow.md. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Camera is used exclusively for the QR security scanner. Declared
+         not-required so the app installs on camera-less devices. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- App-security module: reads the installed-package list, requested
+         permissions and install-source metadata via PackageManager. The
+         broad declaration is required for a security scanner to see all user
+         apps; on Play this permission is restricted to such use cases.
+         All analysis happens on-device; nothing about the inventory is
+         transmitted. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".VigilApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.VigilOS">
+
+        <!-- Automatic notification protection: runs only when the user
+             grants notification access in system settings. Analysis is
+             on-device only; nothing about notifications leaves the phone. -->
+        <service
+            android:name=".backend.automate.VigilNotificationListenerService"
+            android:exported="false"
+            android:label="Vigil notification protection"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.VigilOS">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- SMS analysis path for non-default handlers: the user shares a
+                 suspect message from their messaging app into Vigil. Android
+                 does not allow background SMS reading without the restricted
+                 READ_SMS/default-handler role (see docs/android-platform-limitations.md),
+                 so user-forwarded content is the legitimate general path. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

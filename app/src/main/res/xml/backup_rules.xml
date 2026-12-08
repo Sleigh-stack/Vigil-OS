@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Security history is encrypted at rest (SQLCipher + Keystore-held
+     passphrase). It is excluded from cloud backup and device transfer: the
+     Keystore-held key does not travel with backups, so a restored database
+     would be unreadable anyway — excluding it avoids dead weight and keeps
+     alert history strictly on-device. -->
+<full-backup-content>
+    <exclude domain="database" path="vigil-secure.db" />
+    <exclude domain="database" path="vigil-secure.db-wal" />
+    <exclude domain="database" path="vigil-secure.db-shm" />
+    <exclude domain="sharedpref" path="vigil_db_key_store.xml" />
+</full-backup-content>

@@ -1,0 +1,25 @@
+{
+  "model_architecture": "google/bert_uncased_L-2_H-128_A-2 (MobileBERT-family tiny encoder)",
+  "model_license": "Apache-2.0",
+  "model_source": "https://huggingface.co/google/bert_uncased_L-2_H-128_A-2",
+  "fine_tuning_dataset": "ealvaradob/phishing-dataset, texts.json subset",
+  "dataset_license": "Apache-2.0",
+  "dataset_source": "https://huggingface.co/datasets/ealvaradob/phishing-dataset",
+  "labels": {
+    "0": "benign",
+    "1": "phishing"
+  },
+  "max_sequence_length": 96,
+  "epochs": 3,
+  "learning_rate": 0.0005,
+  "batch_size": 64,
+  "quantization": "dynamic int8 (weights QInt8, activations float)",
+  "model_size_fp32_mb": 17.6,
+  "model_size_int8_mb": 4.5,
+  "test_accuracy": 0.9722,
+  "test_precision": 0.9676,
+  "test_recall": 0.9592,
+  "test_f1": 0.9634,
+  "test_auc": 0.9949,
+  "seed": 42
+}
