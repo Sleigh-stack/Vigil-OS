@@ -9,7 +9,7 @@
 [![Android](https://img.shields.io/badge/Android-API%2026%2B-3ddc84?logo=android&logoColor=white)](#requirements)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-BoM%202026.06-4285f4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Tests](https://img.shields.io/badge/tests-197%20cases-10b981)](#testing)
-[![License](https://img.shields.io/badge/license-not%20selected-6b7280.svg)](#license)
+[![License](https://img.shields.io/badge/license-MIT-3da639.svg)](LICENSE)
 
 </div>
 
@@ -368,9 +368,10 @@ not permit.
 
 ## License
 
-No license has been selected for this repository, so all rights are reserved. The bundled classifier weights
-derive from an Apache-2.0 dataset; see `docs/model-card.json` for provenance. Open an issue if you need a
-specific license for reuse.
+Code: [MIT](LICENSE) © 2026 Vedant.
+
+The bundled classifier weights derive from the Apache-2.0 `ealvaradob/phishing-dataset`; see
+[`docs/model-card.json`](docs/model-card.json) for provenance and upstream terms.
 
 ---
 
