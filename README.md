@@ -8,7 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7f52ff?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B-3ddc84?logo=android&logoColor=white)](#requirements)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-BoM%202026.06-4285f4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Tests](https://img.shields.io/badge/tests-28%20files%20%C2%B7%2090%2B%20cases-10b981)](#testing)
+[![Tests](https://img.shields.io/badge/tests-197%20cases-10b981)](#testing)
 [![License](https://img.shields.io/badge/license-not%20selected-6b7280.svg)](#license)
 
 </div>
@@ -286,7 +286,8 @@ Then toggle **Cloud escalation** in **Settings → Privacy** inside the app.
 
 ## Testing
 
-90+ unit tests across seven modules, including malformed-input, network-failure and offline-behaviour suites.
+197 unit tests across the eight modules, including malformed-input, network-failure and offline-behaviour
+suites. Verified with `./gradlew test` (Gradle 8.14.3, JDK 27, Android SDK 36): 197 passing, 0 failures.
 
 ```bash
 ./gradlew test                 # every module
